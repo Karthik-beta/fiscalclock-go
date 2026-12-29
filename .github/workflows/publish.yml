@@ -92,3 +92,20 @@ jobs:
           git push --atomic origin main "v$VERSION"
         env:
           GH_TOKEN: ${{ github.token }}
+
+  check:
+    needs: publish
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27"
+          cache: false
+      - name: A new module can install and run it
+        run: |
+          go mod init example.com/check
+          go get "github.com/$GITHUB_REPOSITORY@v$VERSION"
+          go test -v "github.com/$GITHUB_REPOSITORY"
+        env:
+          CGO_ENABLED: "0"
+          GOTOOLCHAIN: local

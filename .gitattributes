@@ -1,1 +1,3 @@
-* text=auto eol=lf
+# Keep the bytes of the attested file.
+* -text
+internal/core/core.go linguist-generated
