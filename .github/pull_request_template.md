@@ -1,0 +1,1 @@
+Changes to the Go package go to [`bindings/go`](https://github.com/Karthik-beta/fiscalclock/tree/main/bindings/go) in the main repository: each release replaces every file here except `.github/` and `.gitattributes`.
